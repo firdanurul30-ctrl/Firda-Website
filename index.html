@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Worksheet · Inheritance of Traits &amp; Biotechnology</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== TOKENS ===== */
+:root{
+  --bg:#F0EFFA;
+  --bg2:#E8F4F8;
+  --surface:#FFFFFF;
+  --ink:#1a1a2e;
+  --muted:#5B6A80;
+  --primary:#5B5BD6;
+  --primary-dark:#4040b2;
+  --accent:#E0A23B;
+  --teal:#2D9B9B;
+  --teal-bg:#E6F6F6;
+  --line:#DDD9F0;
+  --good:#3A8C5E;
+  --bad:#C0563B;
+  --radius:16px;
+  --shadow:0 4px 20px -6px rgba(91,91,214,0.18);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+
+/* ===== PRINT ===== */
+@media print{
+  nav.topnav, .sticky-bar, .no-print{display:none!important;}
+  body{background:#fff!important; color:#000;}
+  .section{padding:20px 0;}
+  .card, .inv-card, .step-card, .q-card{box-shadow:none!important; border:1px solid #ccc!important; break-inside:avoid;}
+  textarea, input[type=text]{border:1px solid #999!important; background:#fff!important;}
+  .hero-block{background:#fff!important; border:1px solid #ccc!important;}
+  .meta-row{border:1px solid #ccc!important;}
+  .phase-badge{-webkit-print-color-adjust:exact; print-color-adjust:exact;}
+  h1,h2,h3{color:#000!important;}
+}
+
+body{
+  margin:0;
+  font-family:'Manrope',sans-serif;
+  color:var(--ink);
+  background: radial-gradient(circle at 90% 0%, rgba(91,91,214,0.10), transparent 45%),
+              radial-gradient(circle at 0% 70%, rgba(224,162,59,0.07), transparent 40%),
+              var(--bg);
+  background-attachment:fixed;
+  line-height:1.6;
+}
+img{max-width:100%; display:block; border-radius:10px;}
+h1,h2,h3,h4{font-family:'Fraunces',serif; line-height:1.15; margin:0 0 0.35em;}
+h1{font-size:clamp(2rem,5vw,3.2rem); font-weight:800;}
+h2{font-size:1.5rem; font-weight:800; color:var(--primary);}
+h3{font-size:1.1rem; font-weight:700;}
+p{margin:0 0 0.8em;}
+a{color:var(--primary);}
+.eyebrow{font-weight:800; letter-spacing:.16em; text-transform:uppercase; font-size:0.7rem; color:var(--primary); margin-bottom:0.5em; display:inline-block;}
+
+/* ===== NAV ===== */
+nav.topnav{
+  position:sticky; top:0; z-index:100;
+  background:rgba(240,239,250,0.88); backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{max-width:1100px; margin:0 auto; padding:13px 24px; display:flex; align-items:center; justify-content:space-between; gap:16px;}
+.brand{display:flex; align-items:center; gap:9px; font-family:'Fraunces',serif; font-weight:800; font-size:1rem; color:var(--primary); white-space:nowrap;}
+.brand svg{width:20px; height:20px;}
+.nav-links{display:flex; gap:4px; flex-wrap:wrap; font-size:0.84rem; font-weight:600;}
+.nav-links a{padding:6px 11px; border-radius:999px; color:var(--ink); transition:.2s; white-space:nowrap; text-decoration:none;}
+.nav-links a:hover,.nav-links a.active{background:var(--primary); color:#fff;}
+.nav-toggle{display:none; background:none; border:none; font-size:1.5rem; cursor:pointer; color:var(--primary);}
+@media(max-width:820px){
+  .nav-links{display:none; flex-direction:column; position:absolute; top:100%; left:0; width:100%; background:var(--bg); border-bottom:1px solid var(--line); padding:10px 24px;}
+  .nav-links.open{display:flex;}
+  .nav-toggle{display:block;}
+  .nav-inner{position:relative;}
+}
+
+/* ===== LAYOUT ===== */
+.section{max-width:900px; margin:0 auto; padding:48px 24px 80px;}
+
+/* ===== HERO BLOCK ===== */
+.hero-block{
+  background:linear-gradient(135deg,#fff 60%, #eeeeff);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:36px 32px;
+  position:relative;
+  overflow:hidden;
+  margin-bottom:24px;
+  box-shadow:var(--shadow);
+}
+.hero-block .deco-circle{
+  position:absolute; right:-30px; top:-30px;
+  width:160px; height:160px; border-radius:50%;
+  background:rgba(224,162,59,0.18);
+  pointer-events:none;
+}
+.hero-block .deco-circle2{
+  position:absolute; right:60px; bottom:-50px;
+  width:100px; height:100px; border-radius:50%;
+  background:rgba(91,91,214,0.10);
+  pointer-events:none;
+}
+.hero-chip{
+  display:inline-flex; align-items:center; gap:6px;
+  background:#ededff; color:var(--primary); font-weight:800; font-size:0.78rem;
+  padding:5px 12px; border-radius:999px; margin-bottom:14px;
+}
+.meta-pills{display:flex; gap:12px; flex-wrap:wrap; margin-top:20px;}
+.meta-pill{
+  background:#fff; border:1px solid var(--line); border-radius:12px;
+  padding:12px 16px; font-size:0.84rem; flex:1; min-width:150px;
+}
+.meta-pill b{display:block; font-size:0.72rem; text-transform:uppercase; letter-spacing:.1em; color:var(--muted); margin-bottom:3px;}
+
+/* ===== IDENTITY CARD ===== */
+.id-card{
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+  padding:24px; display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:20px;
+  box-shadow:var(--shadow);
+}
+@media(max-width:600px){.id-card{grid-template-columns:1fr;}}
+.field-group label{font-weight:700; font-size:0.85rem; display:block; margin-bottom:6px;}
+.field-group label span{color:#e03b3b;}
+.field-group input{
+  width:100%; padding:11px 14px; border-radius:10px;
+  border:1.5px solid var(--line); font-family:inherit; font-size:0.95rem;
+  transition:.2s; background:#fafaf9;
+}
+.field-group input:focus{outline:none; border-color:var(--primary); background:#fff;}
+
+/* ===== SECTION HEADER ===== */
+.ws-section-header{
+  display:flex; align-items:center; gap:14px;
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+  padding:20px 24px; margin:28px 0 16px;
+  box-shadow:var(--shadow); position:relative; overflow:hidden;
+}
+.ws-section-header::before{
+  content:''; position:absolute; left:0; top:0; bottom:0;
+  width:5px; background:var(--primary); border-radius:4px 0 0 4px;
+}
+.ws-section-header .deco-teal{
+  position:absolute; right:-20px; top:-20px; width:80px; height:80px;
+  border-radius:50%; background:rgba(45,155,155,0.12); pointer-events:none;
+}
+.ws-section-header .icon-box{
+  width:44px; height:44px; border-radius:12px; flex-shrink:0;
+  background:linear-gradient(135deg, var(--primary), var(--primary-dark));
+  display:flex; align-items:center; justify-content:center; font-size:1.2rem;
+}
+.ws-section-header .info small{display:block; color:var(--muted); font-size:0.82rem; margin-top:2px;}
+
+/* ===== INVESTIGATION HEADER ===== */
+.inv-header{
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+  padding:18px 22px; margin:20px 0 12px; box-shadow:var(--shadow);
+  display:flex; align-items:center; gap:12px; position:relative; overflow:hidden;
+}
+.inv-header::before{content:''; position:absolute; left:0; top:0; bottom:0; width:5px; background:var(--primary-dark); border-radius:4px 0 0 4px;}
+.inv-header .deco-sm{position:absolute; right:-10px; top:-10px; width:60px; height:60px; border-radius:50%; background:rgba(91,91,214,0.08);}
+.inv-num{
+  width:36px; height:36px; border-radius:50%; flex-shrink:0;
+  background:var(--primary); color:#fff; font-family:'Fraunces',serif;
+  font-weight:800; font-size:1rem; display:flex; align-items:center; justify-content:center;
+}
+
+/* ===== QUESTION CARD ===== */
+.q-card{
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+  padding:22px 24px; margin-bottom:12px; box-shadow:var(--shadow);
+}
+.phase-row{display:flex; align-items:center; gap:10px; margin-bottom:10px;}
+.phase-badge{
+  display:inline-flex; align-items:center; justify-content:center;
+  border-radius:8px; padding:4px 10px; font-weight:800; font-size:0.7rem;
+  letter-spacing:.06em; text-transform:uppercase; color:#fff; flex-shrink:0;
+}
+.badge-pred{background:var(--primary);}
+.badge-plan{background:var(--primary-dark);}
+.phase-label{font-weight:800; font-size:0.75rem; text-transform:uppercase; letter-spacing:.1em; color:var(--primary);}
+.q-text{font-weight:700; font-size:0.95rem; margin-bottom:4px;}
+.q-text span{color:var(--primary); font-style:italic;}
+.q-hint{
+  font-size:0.82rem; color:var(--muted); font-style:italic;
+  margin-bottom:10px; padding:6px 0;
+}
+.q-card textarea{
+  width:100%; padding:12px; min-height:90px; resize:vertical;
+  border-radius:10px; border:1.5px solid var(--line);
+  font-family:inherit; font-size:0.92rem; background:#fafaf9;
+  transition:.2s;
+}
+.q-card textarea:focus{outline:none; border-color:var(--primary); background:#fff;}
+.required{color:#e03b3b; font-size:0.85rem; margin-left:4px;}
+
+/* ===== STEP CARDS (Analyzing) ===== */
+.step-card{
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+  padding:20px 24px; margin-bottom:12px; box-shadow:var(--shadow);
+  position:relative; overflow:hidden;
+}
+.step-card::before{content:''; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--teal);}
+.step-title{font-weight:800; font-size:0.78rem; text-transform:uppercase; letter-spacing:.15em; color:var(--teal); margin-bottom:6px;}
+.step-card ol{padding-left:1.4em; margin:8px 0 0;}
+.step-card ol li{margin-bottom:6px; font-size:0.92rem;}
+
+.q-num-row{display:flex; align-items:flex-start; gap:12px; margin-bottom:10px;}
+.q-num{
+  width:30px; height:30px; border-radius:50%; flex-shrink:0;
+  background:var(--teal); color:#fff; font-family:'Fraunces',serif;
+  font-weight:800; font-size:0.95rem; display:flex; align-items:center; justify-content:center;
+}
+.hint-box{
+  background:#FEF9E7; border-radius:8px; padding:9px 14px;
+  font-size:0.82rem; color:#7a6020; margin-bottom:10px;
+}
+.hint-box b{color:#b07a10;}
+
+/* ===== CONCLUSION ===== */
+.conc-hero{
+  background:linear-gradient(135deg,#fff 50%,#f0f0ff);
+  border:1px solid var(--line); border-radius:var(--radius);
+  padding:32px; margin-bottom:20px; box-shadow:var(--shadow);
+}
+.guide-box{
+  background:#f0eeff; border-radius:12px; padding:18px 20px; margin:16px 0;
+}
+.guide-box h4{margin:0 0 10px; font-size:0.95rem;}
+.guide-box ul{margin:0; padding-left:1.3em;}
+.guide-box ul li{margin-bottom:5px; font-size:0.9rem;}
+.scaffold-box{
+  background:#fff; border:1.5px dashed var(--primary); border-radius:12px;
+  padding:16px 20px; font-size:0.9rem; color:var(--muted); margin:14px 0;
+}
+.scaffold-box p{margin:0 0 4px;}
+.sentence-starter{
+  border-left:4px solid var(--teal); background:var(--teal-bg);
+  border-radius:0 10px 10px 0; padding:12px 16px; font-size:0.87rem; margin-top:12px;
+}
+.sentence-starter b{color:var(--teal);}
+
+/* ===== STICKY BAR ===== */
+.sticky-bar{
+  position:sticky; bottom:0; z-index:90;
+  background:rgba(255,255,255,0.95); backdrop-filter:blur(10px);
+  border-top:1px solid var(--line);
+  padding:12px 24px; display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+}
+.sticky-bar .note{font-size:0.82rem; color:var(--muted); flex:1;}
+.btn{
+  display:inline-flex; align-items:center; gap:7px;
+  font-weight:700; font-size:0.88rem; padding:10px 20px;
+  border-radius:999px; border:2px solid var(--primary); color:var(--primary);
+  background:transparent; cursor:pointer; transition:.2s; text-decoration:none; font-family:inherit;
+}
+.btn.solid{background:var(--primary); color:#fff; border-color:var(--primary);}
+.btn.teal-btn{background:var(--teal); color:#fff; border-color:var(--teal);}
+.btn:hover{transform:translateY(-2px); box-shadow:0 6px 16px -6px rgba(91,91,214,0.4);}
+.btn.sm{padding:7px 14px; font-size:0.8rem;}
+
+/* ===== DIVIDER ===== */
+.ws-divider{
+  display:flex; align-items:center; gap:14px; margin:36px 0 28px;
+  font-family:'Fraunces',serif; font-weight:800; font-size:1.25rem; color:var(--primary);
+}
+.ws-divider::before,.ws-divider::after{content:''; flex:1; height:2px; background:var(--line);}
+
+/* ===== FOOTER ===== */
+footer{background:var(--primary); color:#fff; padding:44px 24px; margin-top:40px;}
+.footer-inner{max-width:900px; margin:0 auto; display:flex; justify-content:space-between; flex-wrap:wrap; gap:18px; align-items:center;}
+footer .small{font-size:0.78rem; opacity:.75; margin-top:4px;}
+
+/* ===== SAVE STATUS ===== */
+#saveStatus{
+  font-size:0.8rem; color:var(--good); font-weight:700; display:none;
+  background:#E9F7EF; border:1px solid var(--good); border-radius:8px; padding:5px 12px;
+}
+</style>
+</head>
+<body>
+<div class="section">
+
+  <!-- ===== HERO ===== -->
+  <div class="hero-block">
+    <div class="deco-circle"></div>
+    <div class="deco-circle2"></div>
+    <div class="hero-chip">🧬 Monohybrid Cross Worksheet</div>
+    <h1>Monohybrid Cross<br>Student Worksheet</h1>
+    <p style="color:var(--muted); max-width:520px; font-size:1rem;">
+      Work through all three stages: design your experiment, analyze your results, and draw your conclusion. Your answers save automatically in this browser.
+    </p>
+    <div class="meta-pills">
+      <div class="meta-pill"><b>Topic</b>Inheritance</div>
+      <div class="meta-pill"><b>Activity</b>Punnett Square Simulation</div>
+      <div class="meta-pill"><b>Output</b>Printable PDF Worksheet</div>
+    </div>
+  </div>
+
+  <!-- IDENTITY -->
+  <div class="id-card">
+    <div class="field-group">
+      <label>Name <span>*</span></label>
+      <input type="text" id="studentName" placeholder="Write your name here" data-key="name">
+    </div>
+    <div class="field-group">
+      <label>Class <span>*</span></label>
+      <input type="text" id="studentClass" placeholder="Write your class here" data-key="class">
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════
+       PART 1 — DESIGN YOUR EXPERIMENT
+  ══════════════════════════════════════════ -->
+  <div class="ws-divider">Part 1 &mdash; Let's Design Your Experiment</div>
+
+  <p style="color:var(--muted); font-size:0.92rem; margin-bottom:20px;">
+    Before using the simulator, think like a scientist. Make predictions, design your investigation, and record your findings.
+  </p>
+
+  <!-- Investigation 1 -->
+  <div class="inv-header">
+    <div class="deco-sm"></div>
+    <div class="inv-num">1</div>
+    <div>
+      <h3 style="margin:0;">Investigation 1</h3>
+      <small style="color:var(--muted);">Focus: understanding genotype and phenotype ratios.</small>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="phase-row">
+      <span class="phase-badge badge-pred">PRED</span>
+      <span class="phase-label">Predict</span>
+    </div>
+    <div class="q-text">What do you think will happen when <span>Bb × Bb</span> are crossed? Write your prediction and explain why. <span class="required">*</span></div>
+    <textarea data-key="inv1_predict" placeholder="Write your answer here..."></textarea>
+  </div>
+
+  <div class="q-card">
+    <div class="phase-row">
+      <span class="phase-badge badge-plan">PLAN</span>
+      <span class="phase-label">Plan</span>
+    </div>
+    <div class="q-text">What will you test in the simulator? What will you observe? <span class="required">*</span></div>
+    <textarea data-key="inv1_plan" placeholder="Write your answer here..."></textarea>
+  </div>
+
+  <!-- Investigation 2 -->
+  <div class="inv-header">
+    <div class="deco-sm"></div>
+    <div class="inv-num">2</div>
+    <div>
+      <h3 style="margin:0;">Investigation 2</h3>
+      <small style="color:var(--muted);">Focus: dominant and recessive traits.</small>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="phase-row">
+      <span class="phase-badge badge-pred">PRED</span>
+      <span class="phase-label">Predict</span>
+    </div>
+    <div class="q-text">If <span>BB × bb</span> are crossed, what will happen? Will the offspring be the same or different? Why? <span class="required">*</span></div>
+    <textarea data-key="inv2_predict" placeholder="Write your answer here..."></textarea>
+  </div>
+
+  <div class="q-card">
+    <div class="phase-row">
+      <span class="phase-badge badge-plan">PLAN</span>
+      <span class="phase-label">Plan</span>
+    </div>
+    <div class="q-text">How will you compare this with Investigation 1? <span class="required">*</span></div>
+    <textarea data-key="inv2_plan" placeholder="Write your answer here..."></textarea>
+  </div>
+
+  <!-- Investigation 3 -->
+  <div class="inv-header">
+    <div class="deco-sm"></div>
+    <div class="inv-num">3</div>
+    <div>
+      <h3 style="margin:0;">Investigation 3</h3>
+      <small style="color:var(--muted);">Focus: your own investigation.</small>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="phase-row">
+      <span class="phase-badge badge-pred">PRED</span>
+      <span class="phase-label">Predict</span>
+    </div>
+    <div class="q-text">Design your own cross. What are you curious about? <span class="required">*</span></div>
+    <div class="q-hint">Hint: You may be curious whether the offspring can produce 100% black. Just design the offspring you want to see.</div>
+    <textarea data-key="inv3_predict" placeholder="Write your answer here..."></textarea>
+  </div>
+
+  <div class="q-card">
+    <div class="phase-row">
+      <span class="phase-badge badge-plan">PLAN</span>
+      <span class="phase-label">Plan</span>
+    </div>
+    <div class="q-text">What will you test and observe? <span class="required">*</span></div>
+    <div class="q-hint">Hint: You can generate your own genotype. Write what you want to cross using <b>genotype × genotype</b> format and how you do it, the same as another investigation.</div>
+    <textarea data-key="inv3_plan" placeholder="Write your answer here..."></textarea>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════
+       PART 2 — ANALYZING THE RESULTS
+  ══════════════════════════════════════════ -->
+  <div class="ws-divider">Part 2 &mdash; Analyzing the Results</div>
+
+  <p style="color:var(--muted); font-size:0.92rem; margin-bottom:20px;">
+    Now you will analyze the data you have collected from the simulator. Do not guess — use your own results as evidence.
+  </p>
+
+  <!-- Step 1 -->
+  <div class="step-card">
+    <div class="step-title">Step 1 &mdash; Capture Your Evidence 📸</div>
+    <p style="font-size:0.9rem; margin:0 0 6px; font-weight:600;">After running the simulator, compile your result!</p>
+    <ol>
+      <li>Take a screenshot of the Punnett Square diagram for each cross.</li>
+      <li>Make sure the genotype and phenotype results are clearly visible.</li>
+      <li>Arrange your screenshots into a document and keep them together with this worksheet.</li>
+      <li>Make sure your name is included in the file name and all investigations are included.</li>
+    </ol>
+  </div>
+
+  <!-- Step 2 -->
+  <div class="step-card">
+    <div class="step-title">Step 2 &mdash; Compare Your Result</div>
+    <p style="font-size:0.9rem; margin:0;">Look at your results from all investigations.</p>
+  </div>
+
+  <div class="q-card">
+    <div class="q-num-row">
+      <div class="q-num" style="background:var(--teal);">1</div>
+      <div>
+        <div class="q-text">Compare your results <span class="required">*</span></div>
+        <p style="font-size:0.9rem; margin:0 0 8px;">What differences do you see between Investigation 1 and Investigation 2?</p>
+      </div>
+    </div>
+    <div class="hint-box"><b>Hint:</b> "In Investigation 1, I observed that… while in Investigation 2…"</div>
+    <textarea data-key="ana_compare" placeholder="Write your answer here..."></textarea>
+  </div>
+
+  <div class="q-card">
+    <div class="q-num-row">
+      <div class="q-num" style="background:var(--teal);">2</div>
+      <div>
+        <div class="q-text">Identify appearance of traits <span class="required">*</span></div>
+        <p style="font-size:0.9rem; margin:0 0 8px;">When does the white trait appear? When does it not appear?</p>
+      </div>
+    </div>
+    <div class="hint-box"><b>Hint:</b> "The white trait appears when… and does not appear when…"</div>
+    <textarea data-key="ana_traits" placeholder="Write your answer here..."></textarea>
+  </div>
+
+  <div class="q-card">
+    <div class="q-num-row">
+      <div class="q-num" style="background:var(--teal);">3</div>
+      <div>
+        <div class="q-text">Find the pattern <span class="required">*</span></div>
+        <p style="font-size:0.9rem; margin:0 0 8px;">What pattern do you notice between genotype and phenotype?</p>
+      </div>
+    </div>
+    <div class="hint-box"><b>Hint:</b> "From my results, I noticed that…"</div>
+    <textarea data-key="ana_pattern" placeholder="Write your answer here..."></textarea>
+  </div>
+
+  <div class="q-card">
+    <div class="q-num-row">
+      <div class="q-num" style="background:var(--teal);">4</div>
+      <div>
+        <div class="q-text">Use Evidence to Explain <span class="required">*</span></div>
+        <p style="font-size:0.9rem; margin:0 0 8px;">Do the same genotypes always produce the same phenotype? Explain using evidence.</p>
+      </div>
+    </div>
+    <div class="hint-box"><b>Hint:</b> "Based on my data, I found that… This is shown by… Therefore…"</div>
+    <textarea data-key="ana_evidence" placeholder="Write your answer here..."></textarea>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════
+       PART 3 — DRAW YOUR CONCLUSION
+  ══════════════════════════════════════════ -->
+  <div class="ws-divider">Part 3 &mdash; Draw Your Conclusion</div>
+
+  <div class="conc-hero">
+    <p style="color:var(--muted); font-size:0.95rem; margin-bottom:16px;">
+      You have predicted, investigated, and analyzed your results. Now it is time to bring everything together and write a conclusion based on your own data.
+    </p>
+
+    <div class="guide-box">
+      <h4>Use these guiding questions:</h4>
+      <ul>
+        <li>What pattern did you find in your results?</li>
+        <li>What is the relationship between genotype and phenotype?</li>
+        <li>Did your results match your prediction? Why or why not?</li>
+      </ul>
+    </div>
+
+    <div class="scaffold-box">
+      <p><b>Generate your own conclusion!</b> Use the structure below to help you connect your investigation, evidence, and final conclusion.</p>
+      <p>From my investigation, I found that…</p>
+      <p>The data shows that…</p>
+      <p>This means that…</p>
+      <p style="margin:0;">Therefore, I conclude that…</p>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-text" style="font-size:1rem;">Write your conclusion in 3–4 sentences using your own data as evidence. <span class="required">*</span></div>
+    <p style="font-size:0.85rem; color:var(--muted); margin-bottom:10px;">Try to mention your genotype, phenotype, and the pattern from your result.</p>
+    <textarea data-key="conclusion" style="min-height:120px;" placeholder="Write your conclusion here..."></textarea>
+    <div class="sentence-starter">
+      <b>Sentence starter:</b> From my investigation, I found that ______. The data shows that ______. This means that ______. Therefore, I conclude that ______.
+    </div>
+  </div>
+
+</div><!-- end .section -->
+
+<!-- ===== STICKY BAR ===== -->
+<div class="sticky-bar no-print">
+  <span class="note">Your answers are saved automatically in this browser. Click "Save as PDF" to download.</span>
+  <span id="saveStatus">✓ Saved</span>
+  <button class="btn sm" onclick="clearAll()">Clear Answers</button>
+  <button class="btn solid" onclick="saveAsPDF()">Save Worksheet as PDF</button>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <h3 style="color:#fff; font-family:'Fraunces',serif;">Inheritance of Traits &amp; Biotechnology</h3>
+      <p class="small">A student-centered learning site by Firda Nurul Fitriyani Suyatna &mdash; IPSE, Universitas Pendidikan Indonesia.</p>
+    </div>
+    <div class="small">Fill in all fields then use "Save Worksheet as PDF" to download your completed worksheet.</div>
+  </div>
+</footer>
+
+<script>
+/* ===== NAV ===== */
+const navToggle = document.getElementById('navToggle');
+const navLinks  = document.getElementById('navLinks');
+navToggle.addEventListener('click', ()=> navLinks.classList.toggle('open'));
+document.querySelectorAll('.nav-links a').forEach(a=> a.addEventListener('click', ()=> navLinks.classList.remove('open')));
+
+/* ===== AUTOSAVE ===== */
+const KEYS = [
+  'name','class',
+  'inv1_predict','inv1_plan',
+  'inv2_predict','inv2_plan',
+  'inv3_predict','inv3_plan',
+  'ana_compare','ana_traits','ana_pattern','ana_evidence',
+  'conclusion'
+];
+const PREFIX = 'ws_mono_';
+
+function saveAll(){
+  document.querySelectorAll('[data-key]').forEach(el=>{
+    localStorage.setItem(PREFIX + el.dataset.key, el.value || el.value);
+  });
+  const st = document.getElementById('saveStatus');
+  st.style.display='inline-block';
+  clearTimeout(window._saveTimer);
+  window._saveTimer = setTimeout(()=>{ st.style.display='none'; }, 2200);
+}
+
+function loadAll(){
+  document.querySelectorAll('[data-key]').forEach(el=>{
+    const v = localStorage.getItem(PREFIX + el.dataset.key);
+    if(v !== null) el.value = v;
+  });
+}
+
+function clearAll(){
+  if(!confirm('Are you sure you want to clear all answers? This cannot be undone.')) return;
+  KEYS.forEach(k=> localStorage.removeItem(PREFIX+k));
+  document.querySelectorAll('[data-key]').forEach(el=>{ el.value=''; });
+}
+
+// autosave on every change
+document.querySelectorAll('[data-key]').forEach(el=>{
+  el.addEventListener('input', saveAll);
+});
+
+// load on page load
+window.addEventListener('DOMContentLoaded', loadAll);
+
+/* ===== SAVE AS PDF ===== */
+function saveAsPDF(){
+  const name = document.getElementById('studentName').value.trim();
+  const cls  = document.getElementById('studentClass').value.trim();
+  if(!name || !cls){
+    alert('Please fill in your Name and Class before saving as PDF.');
+    return;
+  }
+  // set title for the print dialog filename
+  const origTitle = document.title;
+  document.title = `Worksheet_${name.replace(/\s+/g,'_')}_${cls.replace(/\s+/g,'_')}`;
+  window.print();
+  document.title = origTitle;
+}
+</script>
+</body>
+</html>
